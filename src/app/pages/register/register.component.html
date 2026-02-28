@@ -1,0 +1,118 @@
+<div class="min-h-screen py-16 px-6 relative">
+
+  <!-- SUCCESS VIEW -->
+  <div *ngIf="registrationSuccess" class="flex items-center justify-center p-6 text-center">
+    <div class="glass-card p-12 rounded-[3.5rem] max-w-md w-full border border-blue-500/30 shadow-2xl">
+      <div class="bg-blue-600 text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-8">
+        <lucide-icon name="check" class="w-10 h-10"></lucide-icon>
+      </div>
+
+      <h2 class="text-3xl font-bold mb-3">Registration Successful!</h2>
+      <p class="text-slate-400 mb-10">
+        Welcome to VoltX, {{ registerForm.value.name }}.
+      </p>
+
+      <div class="bg-slate-950/80 p-8 rounded-3xl text-left mb-10 border border-slate-800">
+        <p class="text-xs uppercase tracking-[0.2em] text-blue-500 font-black mb-2">
+          Customer ID
+        </p>
+        <p class="text-3xl font-mono font-bold tracking-widest">
+          {{ generatedCustomerId }}
+        </p>
+      </div>
+
+      <button routerLink="/dashboard"
+        class="w-full py-5 bg-blue-600 text-white font-bold rounded-2xl hover:bg-blue-500">
+        Go To Home
+      </button>
+    </div>
+  </div>
+
+  <!-- FORM VIEW -->
+  <div *ngIf="!registrationSuccess" class="max-w-3xl mx-auto">
+
+    <h1 class="text-4xl font-extrabold text-center mb-12">
+      New User Registration
+    </h1>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-8">
+
+      <!-- SECTION 1 -->
+      <div class="glass-card rounded-[2.5rem] overflow-hidden">
+        <div class="section-header" (click)="toggleSection(1)">
+          <h3 class="text-xl font-bold flex items-center gap-4">
+            <lucide-icon name="database"></lucide-icon>
+            Consumer Details
+          </h3>
+        </div>
+
+        <div *ngIf="activeSection === 1" class="p-10 space-y-6">
+
+          <input formControlName="consumer_number" placeholder="13 digit number">
+          <div class="error-message" *ngIf="registerForm.get('consumer_number')?.invalid && registerForm.get('consumer_number')?.touched">
+            Must be 13 digits.
+          </div>
+
+          <select formControlName="customer_type">
+            <option value="">Select Type</option>
+            <option>Residential</option>
+            <option>Commercial</option>
+          </select>
+
+          <input formControlName="electrical_section" placeholder="Region">
+          <textarea formControlName="address" rows="3" placeholder="Full Address"></textarea>
+        </div>
+      </div>
+
+      <!-- SECTION 2 -->
+      <div class="glass-card rounded-[2.5rem] overflow-hidden">
+        <div class="section-header" (click)="toggleSection(2)">
+          <h3 class="text-xl font-bold flex items-center gap-4">
+            <lucide-icon name="user"></lucide-icon>
+            Personal Information
+          </h3>
+        </div>
+
+        <div *ngIf="activeSection === 2" class="p-10 space-y-6">
+          <input formControlName="name" placeholder="Full Name">
+          <input formControlName="email" placeholder="Email">
+          <input formControlName="mobile" placeholder="10 digit number">
+        </div>
+      </div>
+
+      <!-- SECTION 3 -->
+      <div class="glass-card rounded-[2.5rem] overflow-hidden">
+        <div class="section-header" (click)="toggleSection(3)">
+          <h3 class="text-xl font-bold flex items-center gap-4">
+            <lucide-icon name="shield-check"></lucide-icon>
+            Login Details
+          </h3>
+        </div>
+
+        <div *ngIf="activeSection === 3" class="p-10 space-y-6">
+          <input formControlName="userid" placeholder="Minimum 5 characters">
+          <input type="password" formControlName="password" placeholder="Password">
+          <input type="password" formControlName="confirm_password" placeholder="Confirm Password">
+
+          <div class="error-message" *ngIf="registerForm.errors?.['mismatch']">
+            Passwords do not match.
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-5 pt-10">
+        <button type="button" (click)="resetForm()"
+          class="flex-1 py-5 bg-slate-900 border border-slate-800 text-slate-400 font-bold rounded-2xl">
+          Clear All
+        </button>
+
+        <button type="submit"
+          [disabled]="registerForm.invalid"
+          class="flex-[2] py-5 bg-blue-600 text-white font-bold rounded-2xl disabled:opacity-50">
+          Complete Registration
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

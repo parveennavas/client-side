@@ -1,0 +1,76 @@
+<div class="min-h-screen flex items-center justify-center px-6 relative overflow-hidden">
+
+  <!-- Background Blurs -->
+  <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-600/10 rounded-full blur-[120px] -z-10"></div>
+  <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-900/10 rounded-full blur-[120px] -z-10"></div>
+
+  <div class="max-w-md w-full glass-card p-10 rounded-[2.5rem] shadow-2xl relative">
+
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-10">
+      <a routerLink="/" class="back-btn" title="Go back">
+        <lucide-icon name="chevron-left" class="w-6 h-6 text-white"></lucide-icon>
+      </a>
+      <h2 class="text-3xl font-bold text-white tracking-tight">Welcome Back</h2>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-6">
+
+      <div>
+        <label class="block text-sm font-semibold mb-3 text-slate-400 ml-1">
+          Email Address
+        </label>
+
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="name@company.com"
+        >
+
+        <p *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+           class="text-red-400 text-sm mt-2">
+          Please enter a valid email
+        </p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold mb-3 text-slate-400 ml-1">
+          Password
+        </label>
+
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="••••••••"
+        >
+
+        <p *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+           class="text-red-400 text-sm mt-2">
+          Password is required
+        </p>
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="loginForm.invalid"
+        class="w-full bg-blue-600 text-white py-5 rounded-2xl font-bold hover:bg-blue-500 transition-all shadow-xl shadow-blue-900/40 transform hover:scale-[1.01] active:scale-[0.98] mt-4 disabled:opacity-50">
+        Sign In
+      </button>
+
+    </form>
+
+    <!-- Footer -->
+    <div class="mt-10 pt-8 border-t border-slate-800/50 text-center">
+      <p class="text-slate-500 text-sm">
+        Don't have an account?
+        <a routerLink="/register"
+           class="text-blue-400 font-semibold hover:text-blue-300 transition ml-1">
+          Create one
+        </a>
+      </p>
+    </div>
+
+  </div>
+
+</div>

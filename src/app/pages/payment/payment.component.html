@@ -1,0 +1,86 @@
+<main class="min-h-screen py-12 px-6 flex items-center justify-center ">
+
+  <div class="max-w-2xl w-full bg-slate-900 border border-slate-800 rounded-[2.5rem] shadow-2xl">
+
+    <!-- Header -->
+    <div class="bg-blue-600 p-8 text-white flex justify-between items-center">
+      <div>
+        <h2 class="text-2xl font-bold">Secure Payment</h2>
+        <p class="opacity-80 text-sm">
+          Amount to pay: ₹{{ amount }}
+        </p>
+      </div>
+    </div>
+
+    <form [formGroup]="paymentForm"
+          (ngSubmit)="submit()"
+          class="p-8 md:p-10 space-y-6">
+
+      <!-- Card Holder -->
+      <div>
+        <label class="label">Card Holder Name</label>
+        <input type="text"
+               formControlName="holder"
+               class="input uppercase"
+               placeholder="FULL NAME AS ON CARD">
+
+        <p *ngIf="f.holder.touched && f.holder.errors"
+           class="error">
+          Enter valid name (letters only)
+        </p>
+      </div>
+
+      <!-- Card Number -->
+      <div>
+        <label class="label">Card Number</label>
+        <input type="text"
+               formControlName="cardNo"
+               (input)="formatCard()"
+               class="input"
+               placeholder="0000000000000000">
+
+        <p *ngIf="f.cardNo.touched && f.cardNo.errors"
+           class="error">
+          Must be 16 digits
+        </p>
+      </div>
+
+      <!-- Expiry -->
+      <div>
+        <label class="label">Expiry Date</label>
+        <input type="text"
+               formControlName="expiry"
+               (input)="formatExpiry()"
+               class="input"
+               placeholder="MM/YY">
+
+        <p *ngIf="f.expiry.touched && f.expiry.errors"
+           class="error">
+          Format MM/YY
+        </p>
+      </div>
+
+      <!-- CVV -->
+      <div>
+        <label class="label">CVV</label>
+        <input type="password"
+               formControlName="cvv"
+               class="input"
+               maxlength="3">
+
+        <p *ngIf="f.cvv.touched && f.cvv.errors"
+           class="error">
+          3 digit CVV required
+        </p>
+      </div>
+
+      <button type="submit"
+              class="w-full bg-blue-600 py-4 rounded-xl font-bold hover:bg-blue-500 transition">
+        Make Payment
+      </button>
+
+    </form>
+
+  </div>
+
+</main>
